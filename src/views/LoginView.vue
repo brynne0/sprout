@@ -79,7 +79,7 @@ import { useAuth } from '@/composables/useAuth'
 const router = useRouter()
 const { signInWithEmail, verifyCode } = useAuth()
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+\.[^\s@]+$/
 
 const email = ref('')
 const emailError = ref('')

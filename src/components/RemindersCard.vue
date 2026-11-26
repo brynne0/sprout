@@ -153,7 +153,7 @@ const now = today(getLocalTimeZone())
 
 function completeOnOtherDay(v: DateValue | undefined) {
   if (!v || !otherDayFor.value) return
-  complete(otherDayFor.value, v.toString())
+  void complete(otherDayFor.value, v.toString())
   otherDayFor.value = null
 }
 </script>

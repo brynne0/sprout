@@ -379,7 +379,7 @@ function selectCustomVariety() {
 // Back to wherever the user came from, or a sensible page if they landed here directly
 function leave(fallback: string) {
   if (window.history.state?.back) router.back()
-  else router.replace(fallback)
+  else void router.replace(fallback)
 }
 
 async function submitPlant() {
@@ -409,7 +409,7 @@ async function submitPlant() {
         .single()
         .throwOnError()
       toast.success(`${selectedPlantTypeName.value} added to your garden`)
-      router.replace(`/plants/${data.id}`)
+      void router.replace(`/plants/${data.id}`)
     }
   } catch (error) {
     if (error instanceof TypeError) {
@@ -456,8 +456,6 @@ async function submitPlant() {
                     <Button
                       type="button"
                       variant="outline"
-                      role="combobox"
-                      :aria-expanded="plantTypeComboOpen"
                       :disabled="isEditMode"
                       class="w-full justify-between"
                     >
@@ -499,13 +497,7 @@ async function submitPlant() {
                 <FieldLabel>Variety<span v-if="varietyRequired">*</span></FieldLabel>
                 <Popover v-model:open="catalogueComboOpen">
                   <PopoverTrigger as-child>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      role="combobox"
-                      :aria-expanded="catalogueComboOpen"
-                      class="w-full justify-between"
-                    >
+                    <Button type="button" variant="outline" class="w-full justify-between">
                       {{ selectedVarietyLabel }}
                       <ChevronsUpDown class="ml-2 h-4 w-4 shrink-0 opacity-50" />
                     </Button>
@@ -557,6 +549,7 @@ async function submitPlant() {
                 <Input
                   id="customVariety"
                   v-model="customVariety"
+                  aria-label="Variety name"
                   :placeholder="hasVarieties ? 'Enter variety name' : 'Optional'"
                 />
               </Field>
@@ -587,13 +580,13 @@ async function submitPlant() {
               </Field>
 
               <Field>
-                <FieldLabel>Year</FieldLabel>
+                <FieldLabel for="year">Year</FieldLabel>
                 <Select
                   :modal="false"
                   :model-value="year?.toString() ?? 'all'"
                   @update:model-value="(v) => (year = v === 'all' ? null : Number(v))"
                 >
-                  <SelectTrigger class="w-32">
+                  <SelectTrigger id="year" class="w-32">
                     <SelectValue placeholder="All years" />
                   </SelectTrigger>
                   <SelectContent>
@@ -652,6 +645,7 @@ async function submitPlant() {
                     <Textarea
                       id="position"
                       v-model="overrides.position"
+                      aria-label="Position"
                       :placeholder="selectedCatalogueEntry?.position ?? ''"
                     />
                   </Field>
@@ -660,6 +654,7 @@ async function submitPlant() {
                     <Textarea
                       id="hardiness"
                       v-model="overrides.hardiness"
+                      aria-label="Hardiness"
                       :placeholder="selectedCatalogueEntry?.hardiness ?? ''"
                     />
                   </Field>
@@ -668,6 +663,7 @@ async function submitPlant() {
                     <Textarea
                       id="germination"
                       v-model="overrides.germination"
+                      aria-label="Germination"
                       :placeholder="selectedCatalogueEntry?.germination ?? ''"
                     />
                   </Field>
@@ -676,6 +672,7 @@ async function submitPlant() {
                     <Textarea
                       id="sowing_to_transplant"
                       v-model="overrides.sowing_to_transplant"
+                      aria-label="Sowing to transplant"
                       :placeholder="selectedCatalogueEntry?.sowing_to_transplant ?? ''"
                     />
                   </Field>
@@ -684,6 +681,7 @@ async function submitPlant() {
                     <Textarea
                       id="spacing"
                       v-model="overrides.spacing"
+                      aria-label="Spacing"
                       :placeholder="selectedCatalogueEntry?.spacing ?? ''"
                     />
                   </Field>
@@ -692,6 +690,7 @@ async function submitPlant() {
                     <Textarea
                       id="seed_to_harvest"
                       v-model="overrides.seed_to_harvest"
+                      aria-label="Seed to harvest"
                       :placeholder="selectedCatalogueEntry?.seed_to_harvest ?? ''"
                     />
                   </Field>
@@ -700,6 +699,7 @@ async function submitPlant() {
                     <Textarea
                       id="care"
                       v-model="overrides.care"
+                      aria-label="Care"
                       :placeholder="selectedCatalogueEntry?.care ?? ''"
                     />
                   </Field>
@@ -708,6 +708,7 @@ async function submitPlant() {
                     <Textarea
                       id="pests"
                       v-model="overrides.pests"
+                      aria-label="Pests"
                       :placeholder="selectedCatalogueEntry?.pests ?? ''"
                     />
                   </Field>
@@ -716,6 +717,7 @@ async function submitPlant() {
                     <Textarea
                       id="harvest"
                       v-model="overrides.harvest"
+                      aria-label="Harvest notes"
                       :placeholder="selectedCatalogueEntry?.harvest ?? ''"
                     />
                   </Field>

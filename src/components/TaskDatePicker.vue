@@ -46,12 +46,14 @@ function placeholderFor(t: TaskType): DateValue {
   const year = props.year ?? now.year
   let date: DateValue = year === now.year ? now : new CalendarDate(year, now.month, 1)
   if (windows.length && !(year === now.year && windows.some((w) => inWindow(now, w)))) {
-    date = windows
-      .map((w) => {
-        const [m = 1, d = 1] = w.start.split('-').map(Number)
-        return new CalendarDate(year, m, d)
-      })
-      .reduce((a, b) => (b.compare(a) < 0 ? b : a))
+    date =
+      windows
+        .map((w) => {
+          const [m = 1, d = 1] = w.start.split('-').map(Number)
+          return new CalendarDate(year, m, d)
+        })
+        .reduce<CalendarDate | undefined>((a, b) => (!a || b.compare(a) < 0 ? b : a), undefined) ??
+      date
   }
   const outOfRange = props.when === 'past' ? date.compare(now) > 0 : date.compare(now) < 0
   return outOfRange ? now : date

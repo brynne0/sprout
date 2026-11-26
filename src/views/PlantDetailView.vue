@@ -106,7 +106,7 @@ async function fetchPlant(id: string, quiet = false) {
 watch(
   () => route.params.id as string | undefined,
   (id) => {
-    if (id) fetchPlant(id)
+    if (id) void fetchPlant(id)
   },
   { immediate: true },
 )
@@ -501,7 +501,7 @@ const infoRows = computed(() => {
             </CardAction>
           </CardHeader>
           <CardContent>
-            <Textarea v-if="editingNotes" v-model="notes" />
+            <Textarea v-if="editingNotes" v-model="notes" aria-label="Notes" />
             <p
               v-else-if="notes"
               class="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap"

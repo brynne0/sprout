@@ -115,7 +115,7 @@ onMounted(async () => {
 
 // The page is kept alive, so refresh when coming back from adding or editing a plant
 onActivated(() => {
-  if (!loading.value) fetchAll()
+  if (!loading.value) void fetchAll()
 })
 </script>
 

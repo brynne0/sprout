@@ -41,7 +41,7 @@ export function formatDate(dateStr: string | null | undefined): string {
   const s = String(dateStr)
   const d =
     s.includes('T') || s.endsWith('Z') ? new Date(s) : new Date(toLocalDateStr(s) + 'T00:00:00')
-  return isNaN(d.getTime())
+  return Number.isNaN(d.getTime())
     ? s
     : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
