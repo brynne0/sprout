@@ -71,18 +71,18 @@
 
 .dark {
   color-scheme: dark;
-  --background: #141615;
+  --background: #161513;
   --foreground: #c4c1ba;
-  --card: #1c1f1d;
+  --card: #1f1d1b;
   --card-foreground: #c4c1ba;
-  --popover: #212422;
+  --popover: #252320;
   --popover-foreground: #c4c1ba;
   --primary: #8fae8b;
-  --primary-foreground: #121613;
-  --secondary: #2a332c;
+  --primary-foreground: #161513;
+  --secondary: #2f2c29;
   --secondary-foreground: #c4c1ba;
   --muted: color-mix(in oklab, var(--primary) 14%, transparent);
-  --muted-foreground: #8a8f88;
+  --muted-foreground: #8f8a83;
   --accent: color-mix(in oklab, var(--primary) 14%, transparent);
   --accent-foreground: #c4c1ba;
   --destructive: oklch(0.704 0.191 22.216);
@@ -94,11 +94,11 @@
   --chart-3: oklch(0.596 0.145 163.225);
   --chart-4: oklch(0.508 0.118 165.612);
   --chart-5: oklch(0.432 0.095 166.913);
-  --sidebar: #141615;
+  --sidebar: #161513;
   --sidebar-foreground: #c4c1ba;
   --sidebar-primary: #8fae8b;
-  --sidebar-primary-foreground: #121613;
-  --sidebar-accent: #1c1f1d;
+  --sidebar-primary-foreground: #161513;
+  --sidebar-accent: #1f1d1b;
   --sidebar-accent-foreground: #c4c1ba;
   --sidebar-border: oklch(1 0 0 / 12%);
   --sidebar-ring: #5f7a5c;
