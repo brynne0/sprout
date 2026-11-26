@@ -59,6 +59,10 @@ describe('formatDate', () => {
     expect(formatDate('2026-03-01')).toBe('1 Mar 2026')
   })
 
+  it('uses Australian month names', () => {
+    expect(formatDate('2026-06-10')).toBe('10 June 2026')
+  })
+
   it('formats timestamps in local time', () => {
     expect(formatDate('2026-03-31T23:30:00Z')).toBe('1 Apr 2026')
   })

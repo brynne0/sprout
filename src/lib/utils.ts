@@ -43,5 +43,5 @@ export function formatDate(dateStr: string | null | undefined): string {
     s.includes('T') || s.endsWith('Z') ? new Date(s) : new Date(toLocalDateStr(s) + 'T00:00:00')
   return Number.isNaN(d.getTime())
     ? s
-    : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    : d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })
 }
